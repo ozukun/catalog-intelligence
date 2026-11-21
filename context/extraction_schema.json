@@ -1,5 +1,6 @@
+
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "domain": "beverages",
   "entity": "product",
   "document_types": [
@@ -10,8 +11,7 @@
       "type": "string",
       "required": true,
       "description": "Commercial name of the beverage product",
-      "semantic_terms": 
-      [
+      "semantic_terms": [
         "product name",
         "item name",
         "product title",
@@ -20,14 +20,35 @@
         "product description",
         "item description",
         "article description"
-      ]
+      ],
+      "identification_rules": {
+        "supporting_attributes": [
+          "brand",
+          "supplier_sku",
+          "package_size_ml",
+          "package_type"
+        ],
+        "require_all_supporting_attributes": false,
+        "rules": [
+          "Evaluate the product name together with related product attributes.",
+          "Verify that supporting attributes belong to the same product.",
+          "Distinguish commercial product names from brand names and generic product descriptions.",
+          "Prefer explicitly stated commercial product names over inferred names.",
+          "Preserve the complete commercial title when it includes the brand.",
+          "Use supporting attributes to establish product identity, not to invent a commercial name.",
+          "Treat semantic terms as identification hints, not as proof of a product name.",
+          "Do not require all supporting attributes to be present.",
+          "Do not use a standalone brand name as the product name unless the source establishes it as the commercial product name.",
+          "Do not combine unrelated text fragments to construct a product name.",
+          "Do not create a product record if a reliable commercial name cannot be established."
+        ]
+      }
     },
     "brand": {
       "type": "string",
       "required": false,
       "description": "Brand under which the product is sold",
-      "semantic_terms": 
-      [
+      "semantic_terms": [
         "brand",
         "brand name",
         "trademark"
@@ -56,7 +77,11 @@
       ],
       "normalization": {
         "target_unit": "ml",
-        "accepted_units": ["ml", "cl", "L"]
+        "accepted_units": [
+          "ml",
+          "cl",
+          "L"
+        ]
       }
     },
     "package_type": {

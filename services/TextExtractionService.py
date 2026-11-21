@@ -1,26 +1,22 @@
-
-import json
 import os
-from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
 from services.StructuredExtractionModels import ExtractionResult
+from services.ContextManagementService import ContextManagementService
 
 
 class TextExtractionService:
 
     def __init__(self):
         load_dotenv()
-        root = Path(__file__).resolve().parents[1]
+
         self.client = OpenAI()
         self.model = os.getenv("EXTRACTION_MODEL", "gpt-4.1")
-        self.prompt_path = root / "context" / "product_extraction_prompt.txt"
-        schema_path = root / "context" / "extraction_schema.json"
 
-        with schema_path.open(encoding="utf-8") as file:
-            self.schema = json.load(file)
+        self.context_manager = ContextManagementService()
+
 
     def extract_text(self, pages: list[dict]) -> dict | None:
 
@@ -44,27 +40,7 @@ class TextExtractionService:
                 f"{page['text']}\n"
             )
 
-        field_lines = []
-
-        for name, definition in self.schema["attributes"].items():
-            description = definition["description"]
-
-            if "allowed_values" in definition:
-                description += (
-                    "; allowed values: "
-                    + ", ".join(definition["allowed_values"])
-                )
-
-            field_lines.append(f"- {name}: {description}")
-
-        instructions = self.prompt_path.read_text(
-            encoding="utf-8"
-        )
-
-        instructions = instructions.replace(
-            "{{FIELDS}}",
-            "\n".join(field_lines)
-        )
+        instructions = self.context_manager.build_context()
 
         response = self.client.responses.parse(
             model=self.model,
