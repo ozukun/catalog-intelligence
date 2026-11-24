@@ -14,7 +14,7 @@ class TextExtractionService:
 
         self.client = OpenAI()
         self.model = os.getenv("EXTRACTION_MODEL", "gpt-4.1")
-
+        self.context_strategy = os.getenv("CONTEXT_STRATEGY", "full")
         self.context_manager = ContextManagementService()
 
 
@@ -40,7 +40,7 @@ class TextExtractionService:
                 f"{page['text']}\n"
             )
 
-        instructions = self.context_manager.build_context()
+        instructions = self.context_manager.build_context(strategy=self.context_strategy)
 
         response = self.client.responses.parse(
             model=self.model,

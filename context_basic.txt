@@ -1,0 +1,102 @@
+{
+    "document": "Baltic_2026_Beverage_Portfolio.pdf",
+    "products": [
+        {
+            "product_name": "NORDIC BREW / OAT LATTE",
+            "brand": null,
+            "supplier_sku": "BD-OATLATTE-250",
+            "package_size_ml": 250,
+            "package_type": "aluminum_can",
+            "source_page": 2,
+            "source_evidence": "NORDIC BREW / OAT LATTE"
+        },
+        {
+            "product_name": "LEAF & PEACH / PEACH ICED TEA",
+            "brand": null,
+            "supplier_sku": "BD-PEACH-500",
+            "package_size_ml": 500,
+            "package_type": "pet_bottle",
+            "source_page": 2,
+            "source_evidence": "LEAF & PEACH / PEACH ICED TEA"
+        },
+        {
+            "product_name": "WILD BERRY SPARKLING",
+            "brand": null,
+            "supplier_sku": "BD-BERRY-330",
+            "package_size_ml": 330,
+            "package_type": "aluminum_can",
+            "source_page": 3,
+            "source_evidence": "WILD BERRY SPARKLING"
+        },
+        {
+            "product_name": "GINGER LIME TONIC",
+            "brand": null,
+            "supplier_sku": "BD-GINGER-200",
+            "package_size_ml": 200,
+            "package_type": "glass_bottle",
+            "source_page": 3,
+            "source_evidence": "GINGER LIME TONIC"
+        },
+        {
+            "product_name": "MANGO ENERGY SPARK",
+            "brand": null,
+            "supplier_sku": "BD-MANGO-250",
+            "package_size_ml": 250,
+            "package_type": "aluminum_can",
+            "source_page": 4,
+            "source_evidence": "MANGO ENERGY SPARK"
+        }
+    ],
+    "usage": {
+        "input_tokens": 2423,
+        "output_tokens": 414,
+        "total_tokens": 2837
+    }
+}
+{
+    "document": "Baltic_Trade_Terms_and_Assortment_Notes.pdf",
+    "products": [],
+    "usage": {
+        "input_tokens": 1961,
+        "output_tokens": 8,
+        "total_tokens": 1969
+    }
+}
+{
+    "document": "Leaf_Peach_Iced_Tea_Label_Proof.pdf",
+    "products": [
+        {
+            "product_name": "LEAF & PEACH",
+            "brand": null,
+            "supplier_sku": null,
+            "package_size_ml": 500,
+            "package_type": null,
+            "source_page": 1,
+            "source_evidence": "LEAF & PEACH"
+        }
+    ],
+    "usage": {
+        "input_tokens": 1916,
+        "output_tokens": 77,
+        "total_tokens": 1993
+    }
+}
+{
+    "document": "Nordic_Brew_Oat_Latte_Technical_Information.pdf",
+    "products": [
+        {
+            "product_name": "Nordic Brew | Oat Milk Latte",
+            "brand": "Nordic Brew",
+            "supplier_sku": "BD-OATLATTE-250",
+            "package_size_ml": 250,
+            "package_type": "aluminum_can",
+            "source_page": 1,
+            "source_evidence": "Nordic Brew | Oat Milk Latte"
+        }
+    ],
+    "usage": {
+        "input_tokens": 2009,
+        "output_tokens": 96,
+        "total_tokens": 2105
+    }
+}
