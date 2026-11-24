@@ -1,0 +1,162 @@
+{
+  "domain": "beverages",
+  "target_attribute": "product_name",
+  "linguistic_patterns": {
+    "explicit_identification": [
+      "Product name: [product_name]",
+      "Commercial name: [product_name]",
+      "Trade name: [product_name]",
+      "Item name: [product_name]",
+      "Article name: [product_name]",
+      "Sales name: [product_name]",
+      "Product title: [product_name]",
+      "Product designation: [product_name]",
+      "Name of product: [product_name]"
+    ],
+    "product_identification_fields": [
+      "Product: [product_name]",
+      "Item: [product_name]",
+      "Article: [product_name]",
+      "Product description: [product_name]",
+      "Trade item description: [product_name]",
+      "Item description: [product_name]",
+      "Article description: [product_name]"
+    ],
+    "product_introduction": [
+      "Introducing [product_name]",
+      "Let us introduce [product_name]",
+      "We introduce [product_name]",
+      "Meet [product_name]",
+      "Discover [product_name]",
+      "We present [product_name]",
+      "We are pleased to present [product_name]",
+      "Introducing our new [beverage_type], [product_name]",
+      "New from [brand]: [product_name]",
+      "Our latest beverage, [product_name]"
+    ],
+    "product_launch": [
+      "New: [product_name]",
+      "Now available: [product_name]",
+      "Launching [product_name]",
+      "[company] launches [product_name]",
+      "[company] introduces [product_name]",
+      "[company] unveils [product_name]",
+      "We have launched [product_name]",
+      "The launch of [product_name]",
+      "[product_name] makes its debut",
+      "[product_name] is now on sale"
+    ],
+    "product_naming": [
+      "A [beverage_type] called [product_name]",
+      "A [beverage_type] named [product_name]",
+      "A [beverage_type] known as [product_name]",
+      "A [beverage_type] marketed as [product_name]",
+      "A [beverage_type] sold under the name [product_name]",
+      "We call this [beverage_type] [product_name]",
+      "[product_name], the name of our [beverage_type]"
+    ],
+    "product_definition": [
+      "[product_name] is a [beverage_type]",
+      "[product_name] is an [beverage_type]",
+      "[product_name] is our [beverage_type]",
+      "[product_name], a [beverage_type], [predicate]",
+      "[product_name], our [description], [predicate]",
+      "[product_name] — a [beverage_type]",
+      "[product_name]: a [beverage_type]",
+      "[product_name] is a ready-to-drink [beverage_type]",
+      "[product_name] is a non-alcoholic [beverage_type]"
+    ],
+    "ingredients_and_formulation": [
+      "[product_name] is made with [ingredients]",
+      "[product_name] is made from [ingredients]",
+      "[product_name] is crafted with [ingredients]",
+      "[product_name] contains [ingredients]",
+      "[product_name] combines [ingredients]",
+      "[product_name] blends [ingredients]",
+      "[product_name] is infused with [ingredients]",
+      "[product_name] is brewed with [ingredients]",
+      "[product_name] is produced using [ingredients]",
+      "[product_name] is prepared from [ingredients]"
+    ],
+    "flavour_and_sensory_description": [
+      "[product_name] features [flavour]",
+      "[product_name] delivers [sensory_description]",
+      "[product_name] offers [sensory_description]",
+      "[product_name] has notes of [flavour]",
+      "[product_name] tastes of [flavour]",
+      "[product_name] balances [sensory_description]",
+      "[product_name] finishes with [sensory_description]",
+      "[product_name] brings together [flavour] and [other_flavour]"
+    ],
+    "packaging_and_availability": [
+      "[product_name] is available in [pack_format]",
+      "[product_name] comes in [pack_format]",
+      "[product_name] is sold in [pack_format]",
+      "[product_name] is offered in [pack_format]",
+      "[product_name] is supplied in [pack_format]",
+      "[product_name] is packed in [pack_format]",
+      "[product_name] is bottled in [pack_format]",
+      "[product_name] is packaged in [pack_format]",
+      "Available in [pack_format], [product_name] [predicate]"
+    ],
+    "ordering_and_identifiers": [
+      "Order [product_name] using [item_code]",
+      "Order [product_name] under reference [item_code]",
+      "[product_name] can be ordered under [item_code]",
+      "[product_name] has the item code [item_code]",
+      "[product_name] is listed under SKU [item_code]",
+      "[product_name] — SKU: [item_code]",
+      "[product_name] - Item code: [item_code]",
+      "[product_name] (Ref: [item_code])",
+      "[product_name] (GTIN: [item_code])",
+      "Item [item_code]: [product_name]",
+      "[product_name], order code [item_code]"
+    ],
+    "range_and_variant_membership": [
+      "[product_name] joins our [range_name] range",
+      "[range_name] includes [product_name]",
+      "[product_name] is part of the [range_name] range",
+      "[product_name] is the newest addition to [range_name]",
+      "[range_name] features [product_name]",
+      "The latest addition to our [range_name] range is [product_name]",
+      "Our [range_name] portfolio now includes [product_name]",
+      "[product_name] expands our [range_name] offering"
+    ],
+    "multiple_product_mentions": [
+      "Introducing [product_name] and [other_product_name]",
+      "Discover [product_name] and [other_product_name]",
+      "Choose between [product_name] and [other_product_name]",
+      "[product_name] and [other_product_name] are now available",
+      "[company] launches two new beverages: [product_name] and [other_product_name]",
+      "Our new products include [product_name_list]",
+      "The range includes the following products: [product_name_list]"
+    ],
+    "product_reformulation": [
+      "[product_name] has been reformulated",
+      "[product_name] has a new recipe",
+      "[product_name] returns with an updated recipe",
+      "[product_name] now features [ingredients]",
+      "[product_name] is now made with [ingredients]",
+      "The new formulation of [product_name] [predicate]"
+    ],
+    "product_claims": [
+      "[product_name] is sugar-free",
+      "[product_name] is alcohol-free",
+      "[product_name] is caffeine-free",
+      "[product_name] is certified organic",
+      "[product_name] has no added sugar",
+      "[product_name] contains no [ingredients]",
+      "[product_name] contains [nutrient_amount] per serving"
+    ],
+    "product_serving_and_use": [
+      "Serve [product_name] chilled",
+      "[product_name] is best served [serving_style]",
+      "[product_name] pairs with [food_or_drink]",
+      "[product_name] is designed for [application]",
+      "[product_name] can be enjoyed [serving_style]",
+      "Try [product_name]",
+      "Taste [product_name]",
+      "Enjoy [product_name]"
+    ]
+  }
+}

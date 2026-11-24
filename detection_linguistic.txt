@@ -1,0 +1,35 @@
+{
+    "attribute": "product_name",
+    "results": [
+        {
+            "value": "NORDIC BREW / OAT LATTE",
+            "source_page": 2,
+            "source_evidence": "NORDIC BREW / OAT LATTE"
+        },
+        {
+            "value": "LEAF & PEACH / PEACH ICED TEA",
+            "source_page": 2,
+            "source_evidence": "LEAF & PEACH / PEACH ICED TEA"
+        },
+        {
+            "value": "WILD BERRY SPARKLING",
+            "source_page": 3,
+            "source_evidence": "WILD BERRY SPARKLING"
+        },
+        {
+            "value": "GINGER LIME TONIC",
+            "source_page": 3,
+            "source_evidence": "GINGER LIME TONIC"
+        },
+        {
+            "value": "MANGO ENERGY SPARK",
+            "source_page": 4,
+            "source_evidence": "MANGO ENERGY SPARK"
+        }
+    ],
+    "usage": {
+        "input_tokens": 2512,
+        "output_tokens": 217,
+        "total_tokens": 2729
+    }
+}
