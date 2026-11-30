@@ -1,0 +1,9 @@
+
+{
+  "domain": "beverages",
+  "attribute": "product_name",
+  "description": "The commercial name identifying a distinct beverage product, as explicitly supported by the source document.",
+  "value_type": "string",
+  "allow_multiple": true,
+  "evidence_required": true
+}
