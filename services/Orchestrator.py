@@ -18,13 +18,21 @@ class Orchestrator:
         self.classifier = PageClassificationService()
         self.extractor = TextExtractionService()
 
-
+    # --------------------------------------------------
     # STEP 1: PDF Reading + Page Classification + Routing
+    # --------------------------------------------------
+
     def process(self, pdflocation):
 
-        folder = Path(pdflocation)
+        location = Path(pdflocation)
 
-        for pdffile in sorted(folder.glob("*.pdf")):
+        # Accept either a single PDF or a folder of PDFs
+        if location.is_file():
+            pdf_files = [location]
+        else:
+            pdf_files = sorted(location.glob("*.pdf"))
+
+        for pdffile in pdf_files:
 
             pages = []
             text_pages = []
@@ -49,7 +57,7 @@ class Orchestrator:
 
                     pages.append(page_data)
 
-                    # Only TEXT pages go to mini model
+                    # Only TEXT pages go to the mini model
                     if page_type == "TEXT":
 
                         text_pages.append({
@@ -58,7 +66,10 @@ class Orchestrator:
                             "text": text
                         })
 
-            # Mini model classification
+            # ------------------------------------------
+            # STEP 2: Mini Model Page Classification
+            # ------------------------------------------
+
             page_flags = {}
 
             if text_pages:
@@ -71,7 +82,10 @@ class Orchestrator:
                 for decision in decisions:
                     page_flags[decision["page"]] = decision["flag"]
 
-            # Routing decisions
+            # ------------------------------------------
+            # STEP 3: Page Routing
+            # ------------------------------------------
+
             for page_data in pages:
 
                 page_type = page_data["content_type"]
@@ -107,8 +121,10 @@ class Orchestrator:
                     "route": route
                 }
 
+    # --------------------------------------------------
+    # STEP 4: Large Model Structured Extraction
+    # --------------------------------------------------
 
-    # STEP 2: Large Model Structured Extraction
     def run(self, pdflocation):
 
         current_pdf = None

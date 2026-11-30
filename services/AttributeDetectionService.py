@@ -11,6 +11,7 @@ from services.ContextManagementService import ContextManagementService
 class AttributeDetectionService:
 
     def __init__(self):
+
         load_dotenv()
 
         self.client = OpenAI()
@@ -26,15 +27,17 @@ class AttributeDetectionService:
         strategy: str = "zero_shot"
     ) -> dict:
 
+        # STEP 1 - Build context
         instructions = self.context_manager.build_attribute_context(
             domain=domain,
             attribute=attribute,
             strategy=strategy
         )
 
-        # Only pages containing readable text
+        # STEP 2 - Select readable pages
         selected = [
-            page for page in pages
+            page
+            for page in pages
             if page.get("text", "").strip()
         ]
 
@@ -42,6 +45,7 @@ class AttributeDetectionService:
             return {
                 "attribute": attribute,
                 "results": [],
+                "rejected_results": [],
                 "usage": {
                     "input_tokens": 0,
                     "output_tokens": 0,
@@ -49,7 +53,7 @@ class AttributeDetectionService:
                 }
             }
 
-        # Construct page-aware source text
+        # STEP 3 - Construct page-aware text
         page_text = ""
 
         for page in selected:
@@ -58,7 +62,7 @@ class AttributeDetectionService:
                 f"{page['text']}\n"
             )
 
-        # Structured LLM extraction
+        # STEP 4 - LLM detection
         response = self.client.responses.parse(
             model=self.model,
             input=[
@@ -84,50 +88,66 @@ class AttributeDetectionService:
                 f"Unexpected attribute: {result.attribute}"
             )
 
-        # Validate evidence against the source pages
+        # STEP 5 - Source validation
         page_lookup = {
             page["page"]: page["text"]
             for page in selected
         }
 
+        validated_results = []
+        rejected_results = []
 
         for item in result.results:
 
             source_text = page_lookup.get(item.source_page)
 
+            # Invalid page number
             if source_text is None:
-                raise ValueError(
-                    f"Invalid source page: {item.source_page}"
-                )
 
-            # The detected value must exist in the source.
+                rejected_results.append({
+                    **item.model_dump(),
+                    "reason": "Invalid source page"
+                })
+
+                continue
+
+            # Value must exist exactly in source
             if item.value not in source_text:
-                raise ValueError(
-                    f"Detected value not found: {item.value}"
-                )
 
-            # Prefer the original evidence if it is valid.
+                rejected_results.append({
+                    **item.model_dump(),
+                    "reason": "Value not found in source text"
+                })
+
+                continue
+
+            # Verify source evidence
             evidence_valid = (
                 item.source_evidence in source_text
                 and item.value in item.source_evidence
             )
 
-            # Recover from invalid LLM quotation formatting.
             if not evidence_valid:
                 item.source_evidence = item.value
 
+            validated_results.append(item.model_dump())
 
+        # STEP 6 - Return results
         usage = response.usage
 
         return {
             "attribute": attribute,
-            "results": [
-                item.model_dump()
-                for item in result.results
-            ],
+            "results": validated_results,
+            "rejected_results": rejected_results,
             "usage": {
-                "input_tokens": usage.input_tokens if usage else None,
-                "output_tokens": usage.output_tokens if usage else None,
-                "total_tokens": usage.total_tokens if usage else None
+                "input_tokens": (
+                    usage.input_tokens if usage else None
+                ),
+                "output_tokens": (
+                    usage.output_tokens if usage else None
+                ),
+                "total_tokens": (
+                    usage.total_tokens if usage else None
+                )
             }
         }

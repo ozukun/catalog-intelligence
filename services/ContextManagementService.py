@@ -123,6 +123,30 @@ class ContextManagementService:
             "If no valid values exist, return an empty list.\n"
         )
 
+
+        instructions += (
+            "\nSTRICT EXTRACTION RULES:\n"
+            "1. Extract product names verbatim from the source text.\n"
+            "2. Preserve original spelling, capitalization, "
+            "accents, punctuation and special characters.\n"
+            "3. Never reconstruct, normalize, translate, "
+            "or invent product names.\n"
+            "4. Never combine words from different lines, "
+            "sections or pages to create a new product name.\n"
+            "5. Every extracted value must appear as an exact, "
+            "contiguous substring of the specified source page.\n"
+            "6. Distinguish individual sellable products from "
+            "product categories and product family headings.\n"
+            "7. Do not return a category or product family "
+            "as an individual product unless the source "
+            "clearly identifies it as a distinct product.\n"
+            "8. Source evidence must be an exact quotation "
+            "from the same page containing the detected value.\n"
+            "9. If a candidate cannot be copied exactly "
+            "from the source, omit it.\n"
+        )
+
+
         if definition.get("allow_multiple", False):
             instructions += (
                 "Identify all distinct valid values "

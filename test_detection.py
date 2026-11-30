@@ -1,31 +1,86 @@
 
 import json
-import pymupdf
 
+from services.Orchestrator import Orchestrator
 from services.AttributeDetectionService import AttributeDetectionService
 
 
+# --------------------------------------------------
+# TEST CONFIGURATION
+# --------------------------------------------------
+
 pdf_path = (
-    "Data/Source/Beverages/unstructured/SUP-003/"
-    "Baltic_2026_Beverage_Portfolio.pdf"
+    "Data/Source/Beverages/unstructured/SUP-004/"
+    "bonne-catalogue-2025-9.pdf"
 )
 
-pages = []
+domain = "beverages"
+attribute = "product_name"
 
-with pymupdf.open(pdf_path) as pdf:
-    for page in pdf:
-        pages.append({
-            "page": page.number + 1,
-            "text": page.get_text("text", sort=True)
-        })
+strategies = ("zero_shot", "linguistic")
+
+
+# --------------------------------------------------
+# STEP 1: PDF READING + PAGE CLASSIFICATION + ROUTING
+# --------------------------------------------------
+
+orchestrator = Orchestrator()
+
+pages = list(orchestrator.process(pdf_path))
+
+print("\nPAGE ROUTING:")
+
+for page in pages:
+    print(
+        f"Page {page['page']}: "
+        f"{page['content_type']} | "
+        f"{page['flag']} | "
+        f"{page['route']}"
+    )
+
+
+# --------------------------------------------------
+# STEP 2: SELECT VALID TEXT PAGES
+# --------------------------------------------------
+
+selected_pages = [
+    page
+    for page in pages
+    if (
+    page["page"] == 5
+    and page["content_type"] in ("TEXT", "MIXED")
+    and page["route"] == "LARGE_MODEL"
+    and page["text"].strip()
+    )
+]
+
+print("\nSELECTED PAGES:")
+print([page["page"] for page in selected_pages])
+
+
+# --------------------------------------------------
+# STEP 3: RUN ATTRIBUTE DETECTION STRATEGIES
+# --------------------------------------------------
+
+
 
 service = AttributeDetectionService()
 
-result = service.detect(
-    pages=pages,
-    domain="beverages",
-    attribute="product_name",
-    strategy="linguistic"
-)
+for strategy in strategies:
 
-print(json.dumps(result, indent=4, ensure_ascii=False))
+    result = service.detect(
+        pages=selected_pages,
+        domain=domain,
+        attribute=attribute,
+        strategy=strategy
+    )
+
+    print(f"\nSTRATEGY: {strategy}")
+
+    print(
+        json.dumps(
+            result,
+            indent=4,
+            ensure_ascii=False
+        )
+    )
