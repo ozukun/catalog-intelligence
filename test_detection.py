@@ -17,8 +17,8 @@ pdf_path = (
 domain = "beverages"
 attribute = "product_name"
 
-strategies = ("zero_shot", "linguistic")
-
+#strategies = ("zero_shot", "linguistic")
+strategies = ["zero_shot"]
 
 # --------------------------------------------------
 # STEP 1: PDF READING + PAGE CLASSIFICATION + ROUTING
@@ -47,8 +47,8 @@ selected_pages = [
     page
     for page in pages
     if (
-    page["page"] == 5
-    and page["content_type"] in ("TEXT", "MIXED")
+    page["page"] in (5,6,7) and 
+    page["content_type"] in ("TEXT", "MIXED")
     and page["route"] == "LARGE_MODEL"
     and page["text"].strip()
     )
@@ -66,21 +66,26 @@ print([page["page"] for page in selected_pages])
 
 service = AttributeDetectionService()
 
-for strategy in strategies:
 
-    result = service.detect(
-        pages=selected_pages,
-        domain=domain,
-        attribute=attribute,
-        strategy=strategy
-    )
+for page in selected_pages:
 
-    print(f"\nSTRATEGY: {strategy}")
+    print(f"\nPAGE {page['page']}:")
 
-    print(
-        json.dumps(
-            result,
-            indent=4,
-            ensure_ascii=False
+    for strategy in strategies:
+
+        result = service.detect(
+            pages=[page],
+            domain=domain,
+            attribute=attribute,
+            strategy=strategy
         )
-    )
+
+        print(f"\nSTRATEGY: {strategy}")
+
+        print(
+            json.dumps(
+                result,
+                indent=4,
+                ensure_ascii=False
+            )
+        )
