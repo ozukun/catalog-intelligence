@@ -2,7 +2,7 @@
 {
   "domain": "beverages",
   "attribute": "product_name",
-  "description": "The commercial name identifying a distinct beverage product, as explicitly supported by the source document.",
+  "description": "Extract the exact name of each individual sellable beverage product or product variant. Do not extract brand names alone, product family headings, section titles, or generic product categories. Do not include package sizes, volumes, weights, product codes, or SKUs in the product name when these are presented as separate fields. For example, if the source shows a product name followed by 250 ml and a product code, extract only the product name. Preserve the exact spelling and punctuation of the source.",
   "value_type": "string",
   "allow_multiple": true,
   "evidence_required": true

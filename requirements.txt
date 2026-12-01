@@ -4,3 +4,6 @@ chromadb
 fastmcp
 fastapi
 uvicorn
+pymupdf
+pymupdf4llm
+pydantic
